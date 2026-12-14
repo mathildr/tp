@@ -8,34 +8,23 @@
 
 <body>
     <h1>List of the classes</h1>
-    <form action="store" method="post">
-        <fieldset>
-            <legend>Classes</legend>
-            <table>
-                <tr>
-                    <th>Name</th>
-                    <th>Coach</th>
-                    <th>Schedule</th>
-                    <th>Category</th>
-                    <th>Price</th>
-                    <th>Available spots</th>
-                    <th>Description</th>
-                </tr>
-                <c:forEach items="${requestScope.classes}" var="classe">
-                    <tr>
-                        <td>${classe.name}</td>
-                        <td>${classe.coach}</td>
-                        <td>${classe.schedule}</td>
-                        <td>${classe.category}</td>
-                        <td>${classe.price}</td>
-                        <td>${classe.available_spots}</td>
-                        <td>${classe.description}</td>
-                    </tr>
-                </c:forEach>
-            </table>
-
-        </fieldset>
-        <input type="submit" value="Book" />
-    </form>
+    <c:forEach items="${requestScope.classes}" var="classe">
+        <h2>${classe.name}</h2>
+        <p>Coach : ${classe.coach}</p>
+        <p>Schedule : ${classe.schedule}</p>
+        <p>Category : ${classe.category}</p>
+        <p>Availbale spot : ${classe.availableSpot}</p>
+        <p>Description : ${classe.description}</p>
+        <c:choose>
+        <c:when test="${classe.availableSpot > 0}">
+            <form action="${pageContext.request.contextPath}/book" method="POST">
+                <input type="hidden" name="classeId" value="${classe.id}"/>
+                <button type="submit">Book</button>
+            </form>
+        </c:when>
+        <c:otherwise>Full</c:otherwise>
+    </c:choose>
+    </c:forEach>
 
 </html>
+

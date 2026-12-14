@@ -1,24 +1,25 @@
 package fr.univtours.polytech.tpeval.dao;
 
-import fr.univtours.polytech.tpeval.model.*;
-import jakarta.persistence.TypedQuery;
-
-import java.util.List;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
 import java.util.ArrayList;
-Œ
-import java.sql.*;
+import java.util.List;
+
+import fr.univtours.polytech.tpeval.model.GymClassBean;
 
 public class GymClassDAO {
     private static final String URL = "jdbc:mysql://localhost:3306/gymdb?useSSL=false&serverTimezone=UTC";
     private static final String USER = "root";
-    private static final String PASSWORD = ""; 
+    private static final String PASSWORD = "password"; 
 
     public List<GymClassBean> findAll() {
         Statement st = null;
         ResultSet rs = null;
         Connection connection = null;
         // Liste qui contiendra tous les cours 
-        List<GymClassBean> classes = null;
+        List<GymClassBean> classes = new ArrayList<>();
 
         // Connexion et exécution 
         try {
@@ -62,8 +63,18 @@ public class GymClassDAO {
             }
         }
 
+
         return classes; 
 
+    }
+
+
+    static {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new ExceptionInInitializerError(e);
+        }
     }
 
 }
