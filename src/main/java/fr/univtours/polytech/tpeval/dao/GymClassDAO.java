@@ -1,0 +1,69 @@
+package fr.univtours.polytech.tpeval.dao;
+
+import fr.univtours.polytech.tpeval.model.*;
+import jakarta.persistence.TypedQuery;
+
+import java.util.List;
+import java.util.ArrayList;
+Œ
+import java.sql.*;
+
+public class GymClassDAO {
+    private static final String URL = "jdbc:mysql://localhost:3306/gymdb?useSSL=false&serverTimezone=UTC";
+    private static final String USER = "root";
+    private static final String PASSWORD = ""; 
+
+    public List<GymClassBean> findAll() {
+        Statement st = null;
+        ResultSet rs = null;
+        Connection connection = null;
+        // Liste qui contiendra tous les cours 
+        List<GymClassBean> classes = null;
+
+        // Connexion et exécution 
+        try {
+            // Requête SQL 
+            final String sql = "SELECT * FROM gym_class;";
+
+            // Connexion à la base de données
+            connection = DriverManager.getConnection(URL, USER, PASSWORD);
+
+            // Création du statement 
+            st = connection.createStatement();
+
+            // Execution de la requête 
+            rs = st.executeQuery(sql);
+
+            // Parcours des résultats 
+            while(rs.next()) {
+                GymClassBean gymClassBean = new GymClassBean();
+                
+                gymClassBean.setId(rs.getInt("id"));
+                gymClassBean.setName(rs.getString("name"));
+                gymClassBean.setCoach(rs.getString("coach"));
+                gymClassBean.setAvailableSpot(rs.getInt("available_spots"));
+                gymClassBean.setCategory(rs.getString("category"));
+                gymClassBean.setDescription(rs.getString("description"));
+                gymClassBean.setSchedule(rs.getString("schedule"));
+                
+                classes.add(gymClassBean);
+            }            
+        }
+        catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (st != null) st.close();
+                if (connection != null) connection.close();
+            }
+            catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+
+        return classes; 
+
+    }
+
+}
