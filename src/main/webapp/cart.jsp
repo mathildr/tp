@@ -21,6 +21,7 @@
         </c:forEach>
         </c:otherwise>
     </c:choose>
+    <p><a href="${pageContext.request.contextPath}/checkout">Checkout</a></p>
     </body>
 
 
