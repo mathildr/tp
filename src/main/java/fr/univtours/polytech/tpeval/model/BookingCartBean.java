@@ -20,6 +20,10 @@ public class BookingCartBean {
         classes.add(gymClassBean);
     }
 
+    public void removeGymClass(int classId) {
+        classes.remove(classId);
+    }
+
     // Vérifier si une classe est déjà dans le panier 
     public boolean containsClass(int classId) {
         for (GymClassBean gymClass : classes) {

@@ -8,6 +8,9 @@
 
 <body>
     <h1>List of the classes</h1>
+    <form action="${pageContext.request.contextPath}/cart" method="GET">
+                <button type="submit">See your bookings</button>
+    </form>
     <c:forEach items="${requestScope.classes}" var="classe">
         <h2>${classe.name}</h2>
         <p>Coach : ${classe.coach}</p>
@@ -25,6 +28,6 @@
         <c:otherwise>Full</c:otherwise>
     </c:choose>
     </c:forEach>
-
+</body>
 </html>
 
