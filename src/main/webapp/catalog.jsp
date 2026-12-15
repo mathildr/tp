@@ -7,6 +7,9 @@
 </head>
 
 <body>
+    <c:if test="${not empty error}">
+        <p>${error}</p>
+    </c:if>
     <h1>List of the classes</h1>
     <form action="${pageContext.request.contextPath}/cart" method="GET">
                 <button type="submit">See your bookings</button>
