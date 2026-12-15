@@ -21,7 +21,12 @@ public class BookingCartBean {
     }
 
     public void removeGymClass(int classId) {
-        classes.remove(classId);
+        for (int i = 0; i < classes.size(); i++) {
+            if (classes.get(i).getId() == classId) {
+                classes.remove(i);
+                return;
+            }
+        }
     }
 
     // Vérifier si une classe est déjà dans le panier 
