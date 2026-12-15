@@ -85,4 +85,8 @@ public class GymClassBean implements Serializable {
     public void setAvailableSpot(Integer available_spots) {
         this.available_spots = available_spots;
     }
+
+    public double getPrice() {
+    return "premium".equalsIgnoreCase(category) ? 10.0 : 5.0;
+}
 }
