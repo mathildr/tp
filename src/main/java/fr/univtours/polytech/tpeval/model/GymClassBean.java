@@ -5,7 +5,7 @@ import java.io.Serializable;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "gymClass")
+@Table(name = "gym_class")
 public class GymClassBean implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -86,7 +86,7 @@ public class GymClassBean implements Serializable {
         this.available_spots = available_spots;
     }
 
-    public double getPrice() {
-    return "premium".equalsIgnoreCase(category) ? 10.0 : 5.0;
+    public int getPrice() {
+    return "premium".equalsIgnoreCase(category) ? 10 : 5;
 }
 }

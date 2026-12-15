@@ -3,9 +3,9 @@
     <!-- Define Persistence Unit -->
     <persistence-unit name="gymPU" transaction-type="JTA">
         <jta-data-source>java:jboss/datasources/GymDS</jta-data-source>
-        <class>fr.univetours.polytech.tpeval.model.Booking</class>
+        <class>fr.univtours.polytech.tpeval.model.Booking</class>
         <properties>
-            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
         </properties>
     </persistence-unit>
 </persistence>

@@ -33,6 +33,17 @@ public class CheckoutServlet extends HttpServlet {
         }
         return true;
     }
+
+    private void prepareAttribute(BookingCartBean cart, HttpServletRequest request) {
+        if (cart != null) {
+            request.setAttribute("items", cart.getAll());
+            request.setAttribute("total", cart.getTotal());
+        }
+        else {
+            request.setAttribute("items", List.of());
+            request.setAttribute("total", 0);
+        }
+    }
     
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
@@ -42,11 +53,8 @@ public class CheckoutServlet extends HttpServlet {
         HttpSession session = request.getSession();
         BookingCartBean cart = (BookingCartBean) session.getAttribute("cart");
 
-        if (cart == null || cart.getAll().isEmpty()) {
-            request.setAttribute("message", "Your cart is empty.");
-        } else if (cart.getAll().size() > 3) {
-            request.setAttribute("error", "You cannot book more than 3 classes.");
-        }
+        checkCart(cart, request);
+        prepareAttribute(cart, request);
 
         request.getRequestDispatcher("/checkout.jsp").forward(request, response);
     }
@@ -60,6 +68,7 @@ public class CheckoutServlet extends HttpServlet {
 
         // 1. Mêmes règles qu'en GET
         if (!checkCart(cart, request)) {
+            prepareAttribute(cart, request);
             request.getRequestDispatcher("/checkout.jsp").forward(request, response);
             return;
         }
@@ -80,7 +89,7 @@ public class CheckoutServlet extends HttpServlet {
             booking.setMemberEmail(email.trim());
             booking.setClassId(gymClass.getId());
             booking.setClassName(gymClass.getName());
-            //booking.setPrice(gymClass.getPrice());
+            booking.setPrice(gymClass.getPrice());
             booking.setBookingDate(LocalDateTime.now());
             bookings.add(booking);
         }

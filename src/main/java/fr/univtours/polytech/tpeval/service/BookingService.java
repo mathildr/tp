@@ -29,4 +29,14 @@ public class BookingService {
             em.close();
         }
     }
+
+    public List<Booking> findByEmail(String email) {
+        EntityManager em = emf.createEntityManager();
+        return em.createQuery(
+            "SELECT b FROM Booking b WHERE b.memberEmail = :email ORDER BY b.bookingDate DESC",
+                Booking.class
+            )
+            .setParameter("email", email.trim())
+            .getResultList();
+    }
 }
