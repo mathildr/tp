@@ -37,4 +37,12 @@ public class BookingCartBean {
         }
         return false;
     }
+
+    public double getTotal() {
+    double total = 0;
+    for (GymClassBean c : classes) {
+        total += c.getPrice();
+    }
+    return total;
+}
 }
