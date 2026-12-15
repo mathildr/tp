@@ -12,8 +12,8 @@ import fr.univtours.polytech.tpeval.model.GymClassBean;
 
 public class GymClassDAO {
     private static final String URL = "jdbc:mysql://localhost:3306/gymdb?useSSL=false&serverTimezone=UTC";
-    private static final String USER = "root";
-    private static final String PASSWORD = "password"; 
+    private static final String USER = "admin";
+    private static final String PASSWORD = "admin"; 
 
     public List<GymClassBean> findAll() {
         Statement st = null;

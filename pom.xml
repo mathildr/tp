@@ -88,6 +88,6 @@
                 </executions>
             </plugin>
         </plugins>
-        <finalName>tpeval1</finalName>
+        <finalName>tpeval0</finalName>
     </build>
 </project>

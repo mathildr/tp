@@ -9,6 +9,7 @@ import fr.univtours.polytech.tpeval.model.Booking;
 import fr.univtours.polytech.tpeval.model.BookingCartBean;
 import fr.univtours.polytech.tpeval.model.GymClassBean;
 import fr.univtours.polytech.tpeval.service.BookingService;
+import jakarta.ejb.EJB;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -19,7 +20,8 @@ import jakarta.servlet.http.HttpSession;
 @WebServlet("/checkout") 
 public class CheckoutServlet extends HttpServlet {
 
-    private final BookingService bookingService = new BookingService();
+     @EJB
+    private BookingService bookingService;
 
     private boolean checkCart(BookingCartBean cart, HttpServletRequest request) {
         if (cart == null || cart.getAll().isEmpty()) {

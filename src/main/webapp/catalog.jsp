@@ -14,6 +14,7 @@
     <form action="${pageContext.request.contextPath}/cart" method="GET">
                 <button type="submit">See your bookings</button>
     </form>
+    <p><a href="${pageContext.request.contextPath}/history">View your history</a></p>
     <c:forEach items="${requestScope.classes}" var="classe">
         <h2>${classe.name}</h2>
         <p>Coach : ${classe.coach}</p>
