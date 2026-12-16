@@ -14,20 +14,15 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet(urlPatterns = { "/catalog"}) 
 public class CatalogServlet extends HttpServlet {
+
+    GymClassDAO gymClassDAO = new GymClassDAO();
     
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
-        // Creer objet dao
-        GymClassDAO gymClassDAO = new GymClassDAO();
-
-        // Récuperer la liste des cours avec findall()
-        List<GymClassBean> classes = gymClassDAO.findAll();
-
-        // Transmettre la liste à catalogue.jsp
-        request.setAttribute("classes", classes);
         
-        // Faire le foward vers catalog.jsp
+        List<GymClassBean> classes = gymClassDAO.findAll();
+        request.setAttribute("classes", classes);
         request.getRequestDispatcher("/catalog.jsp").forward(request, response);
         
     }

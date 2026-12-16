@@ -8,30 +8,19 @@
 <body>
     <h2>Checkout</h2>
 
-    <c:if test="${not empty message}">
-        <p>${message}</p>
+    <c:if test="${not empty noBooking}">
+        <p>${noBooking}</p>
     </c:if>
-    <c:if test="${not empty error}">
-        <p style="color:red">${error}</p>
+    <c:if test="${not empty notPossible}">
+        <p style="color:red">${notPossible}</p>
     </c:if>
 
-    <%-- Résumé + formulaire uniquement si le panier est valide --%>
-    <c:if test="${empty message and empty error}">
-        <table border="1">
-            <tr><th>Class</th><th>Category</th><th>Price</th></tr>
-            <c:forEach items="${cart.all}" var="gymClass">
-                <tr>
-                    <td>${gymClass.name}</td>
-                    <td>${gymClass.category}</td>
-                    <td>€${gymClass.price}</td>
-                </tr>
-            </c:forEach>
-        </table>
-        <p><strong>Total : €${cart.total}</strong></p>
 
-        <c:if test="${not empty formError}">
-            <p style="color:red">${formError}</p>
-        </c:if>
+    <c:if test="${empty noBooking and empty notPossible}">
+        <c:forEach items="${cart.all}" var="gymClass">
+                <p>${gymClass.name}, ${gymClass.category}, ${gymClass.price} euros</p>
+        </c:forEach>
+        <p style="font-weight: bold;">Total : ${cart.total} euros</p>
 
         <form action="${pageContext.request.contextPath}/checkout" method="POST">
             <label>Name : <input type="text" name="memberName" required></label><br>

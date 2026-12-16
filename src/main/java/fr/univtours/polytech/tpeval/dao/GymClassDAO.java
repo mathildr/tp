@@ -4,39 +4,44 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.naming.NamingException;
+
 import fr.univtours.polytech.tpeval.model.GymClassBean;
 
 public class GymClassDAO {
-    private static final String URL = "jdbc:mysql://localhost:3306/gymdb?useSSL=false&serverTimezone=UTC";
+    private static final String URL = "jdbc:mysql://localhost:3306/gymdb";
     private static final String USER = "admin";
     private static final String PASSWORD = "admin"; 
+
+    public static Connection createConnection() throws SQLException, NamingException {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+            return DriverManager.getConnection(URL, USER, PASSWORD);
+        } catch (SQLException sqle) {
+            sqle.printStackTrace();
+        } catch (ClassNotFoundException ce) {
+            ce.printStackTrace();
+        }
+
+        return null;
+    }
 
     public List<GymClassBean> findAll() {
         Statement st = null;
         ResultSet rs = null;
         Connection connection = null;
-        // Liste qui contiendra tous les cours 
         List<GymClassBean> classes = new ArrayList<>();
 
-        // Connexion et exécution 
         try {
-            // Requête SQL 
             final String sql = "SELECT * FROM gym_class;";
-
-            // Connexion à la base de données
-            connection = DriverManager.getConnection(URL, USER, PASSWORD);
-
-            // Création du statement 
+            connection = createConnection();
             st = connection.createStatement();
-
-            // Execution de la requête 
             rs = st.executeQuery(sql);
-
-            // Parcours des résultats 
             while(rs.next()) {
                 GymClassBean gymClassBean = new GymClassBean();
                 
@@ -56,29 +61,31 @@ public class GymClassDAO {
         } finally {
             try {
                 if (rs != null) rs.close();
-                if (st != null) st.close();
                 if (connection != null) connection.close();
             }
             catch (Exception e) {
                 throw new RuntimeException(e);
             }
         }
-
-
         return classes; 
-
     }
 
     public GymClassBean findById(int classId) {
-    final String sql = "SELECT * FROM gym_class WHERE id = ?";
+        PreparedStatement ps = null;
+        ResultSet rs = null;
+        Connection connection = null;
+        GymClassBean gymClassBean = null;
 
-    try (Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-         PreparedStatement ps = connection.prepareStatement(sql)) {
+        try {
+            final String sql = "SELECT * FROM gym_class WHERE id = ?;";
+            connection = createConnection();
+            ps = connection.prepareStatement(sql);
+            ps.setInt(1, classId);
+            rs = ps.executeQuery();
 
-        ps.setInt(1, classId);
-        try (ResultSet rs = ps.executeQuery()) {
             if (rs.next()) {
-                GymClassBean gymClassBean = new GymClassBean();
+                gymClassBean = new GymClassBean();
+
                 gymClassBean.setId(rs.getInt("id"));
                 gymClassBean.setName(rs.getString("name"));
                 gymClassBean.setCoach(rs.getString("coach"));
@@ -86,59 +93,76 @@ public class GymClassDAO {
                 gymClassBean.setCategory(rs.getString("category"));
                 gymClassBean.setDescription(rs.getString("description"));
                 gymClassBean.setSchedule(rs.getString("schedule"));
-                return gymClassBean;
             }
-            return null;
         }
-
-    } catch (Exception e) {
-        throw new RuntimeException(e);
-    }
-}
-
-
-    static {
-        try {
-            Class.forName("com.mysql.cj.jdbc.Driver");
-        } catch (ClassNotFoundException e) {
-            throw new ExceptionInInitializerError(e);
+        catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (rs != null) rs.close();
+                if (ps != null) ps.close();
+                if (connection != null) connection.close();
+            }
+            catch (Exception e) {
+                throw new RuntimeException(e);
+            }
         }
+        return gymClassBean;
     }
 
-     public boolean decrementSpots(int classId){
-        final String sql = "UPDATE gym_class SET available_spots = available_spots - 1 WHERE id\n" + //
-                                "= ? AND available_spots > 0 ";
 
+     public boolean decrementSpots(int classId) {
+        PreparedStatement ps = null;
+        Connection connection = null;
+        boolean updated = false;
 
         try {
-            // Connexion à la base de données
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-
-            PreparedStatement ps = connection.prepareStatement(sql);
+            final String sql = "UPDATE gym_class SET available_spots = available_spots - 1 "
+                            + "WHERE id = ? AND available_spots > 0;";
+            connection = createConnection();
+            ps = connection.prepareStatement(sql);
             ps.setInt(1, classId);
-            return ps.executeUpdate() > 0;
-
-         } catch (Exception e) {
-        throw new RuntimeException(e);
-        }   
+            updated = ps.executeUpdate() > 0;
+        }
+        catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (ps != null) ps.close();
+                if (connection != null) connection.close();
+            }
+            catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return updated;
     }
 
-    public boolean incrementSpots(int classId){
-        final String sql = "UPDATE gym_class SET available_spots = available_spots + 1 WHERE id\n" + //
-                                "= ? ";
-
+    public boolean incrementSpots(int classId) {
+        PreparedStatement ps = null;
+        Connection connection = null;
+        boolean updated = false;
 
         try {
-            // Connexion à la base de données
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-
-            PreparedStatement ps = connection.prepareStatement(sql);
+            final String sql = "UPDATE gym_class SET available_spots = available_spots + 1 "
+                            + "WHERE id = ?;";
+            connection = createConnection();
+            ps = connection.prepareStatement(sql);
             ps.setInt(1, classId);
-            return ps.executeUpdate() > 0;
-
-         } catch (Exception e) {
-        throw new RuntimeException(e);
-        }   
+            updated = ps.executeUpdate() > 0;
+        }
+        catch (Exception e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (ps != null) ps.close();
+                if (connection != null) connection.close();
+            }
+            catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return updated;
     }
 
 }

@@ -87,6 +87,10 @@ public class GymClassBean implements Serializable {
     }
 
     public int getPrice() {
-    return "premium".equalsIgnoreCase(category) ? 10 : 5;
+    if (category.equalsIgnoreCase("premium")) {
+        return 10;
+    } else {
+        return 5;
+    }
 }
 }

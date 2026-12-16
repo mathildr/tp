@@ -12,32 +12,38 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+
 @WebServlet("/history")
 public class HistoryServlet extends HttpServlet {
+
     @EJB
     private BookingService bookingService;
-    
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
         String email = request.getParameter("email");
 
-        if (email != null && !email.isBlank()) {
-            List<Booking> bookings = bookingService.findByEmail(email.trim()); 
+        if (email == null || email.isBlank()) {
+            request.setAttribute("history", false);
+        } else {
+            List<Booking> bookings = bookingService.findByEmail(email);
 
             int totalPrice = 0;
             for (Booking b : bookings) {
-                if (b.getPrice() != null) 
+                if (b.getPrice() != null) {
                     totalPrice += b.getPrice();
+                }
             }
 
-            request.setAttribute("email", email.trim());
+            request.setAttribute("history", true);
+            request.setAttribute("email", email);
             request.setAttribute("bookings", bookings);
-            request.setAttribute("searched", true);
             request.setAttribute("totalPrice", totalPrice);
         }
-        else {
-            request.setAttribute("searched", false);
-        }
+
         request.getRequestDispatcher("/history.jsp").forward(request, response);
     }
 }
+

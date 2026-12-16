@@ -15,24 +15,24 @@
         <button type="submit">Search</button>
     </form>
 
-    <c:if test="${searched}">
+    <c:if test="${history}">
         <c:choose>
             <c:when test="${empty bookings}">
                 <p>No booking found</p>
             </c:when>
             <c:otherwise>
                 <c:forEach var="booking" items="${bookings}">
-                    <p>
-                        Id : ${booking.id} |
-                        Name : ${booking.memberName} |
-                        Class : ${booking.className} |
-                        Price : ${booking.price} |
-                        Date : ${booking.bookingDate}
-                    </p>
+                    <p style="font-weight: bold;"> Booking : </p>
+                    <p> Id : ${booking.id} </p>
+                    <p> Name : ${booking.memberName} </p>   
+                     <p> Class : ${booking.className} </p>   
+                     <p> Price : ${booking.price} </p>   
+                      <p> Date : ${booking.bookingDate}</p>  
                 </c:forEach>
-                <p>Total amount : ${totalPrice}</p>
+                <p style="font-weight: bold;">Total amount : ${totalPrice} </p>
             </c:otherwise>
         </c:choose>
     </c:if>
+    <p><a href="${pageContext.request.contextPath}/catalog">Back to catalog</a></p>
 </body>
 </html>
